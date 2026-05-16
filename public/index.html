@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PASADENO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="grain"></div>
+
+  <!-- ── entry ── -->
+  <div id="entry-screen" class="screen">
+    <div class="entry-wrap">
+      <div class="entry-logo">PASADENO</div>
+      <div class="entry-tagline">go anonymous.</div>
+      <div class="entry-form">
+        <div class="field-label">CHOOSE A HANDLE</div>
+        <div class="field-hint">6 characters — letters &amp; numbers</div>
+        <div class="input-line">
+          <input id="handle-input" type="text" maxlength="6"
+                 placeholder="A1B2C3" autocomplete="off" spellcheck="false">
+          <button id="enter-btn">ENTER_</button>
+        </div>
+        <div id="handle-error" class="err"></div>
+      </div>
+      <div class="entry-note">
+        handles are session-only &mdash; closing this tab frees yours permanently
+      </div>
+    </div>
+  </div>
+
+  <!-- ── app ── -->
+  <div id="app-screen" class="screen hidden">
+
+    <header class="topbar">
+      <div class="topbar-logo">PASADENO</div>
+      <div class="topbar-user">
+        <div id="my-swatch" class="swatch"></div>
+        <span id="my-handle"></span>
+      </div>
+      <button id="sidebar-toggle" class="hamburger" aria-label="menu">&#9776;</button>
+    </header>
+
+    <div class="layout">
+
+      <!-- sidebar -->
+      <nav id="sidebar" class="sidebar">
+
+        <div class="sb-section">
+          <div class="sb-label">CHANNELS</div>
+          <ul id="ch-list" class="nav-list"></ul>
+          <div class="sb-actions">
+            <button id="new-ch-btn" class="sb-btn">+ NEW</button>
+            <button id="browse-btn" class="sb-btn">BROWSE</button>
+          </div>
+          <div class="sb-label" style="margin-top:12px">JOIN BY ID</div>
+          <div class="inline-input">
+            <input id="join-input" type="text" maxlength="8" placeholder="XXXXXXXX"
+                   autocomplete="off" spellcheck="false">
+            <button id="join-btn" class="inline-btn">GO</button>
+          </div>
+          <div id="ch-error" class="err"></div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-label">DIRECT MESSAGES</div>
+          <ul id="dm-list" class="nav-list"></ul>
+          <div class="inline-input" style="margin-top:8px">
+            <input id="dm-target-input" type="text" maxlength="6" placeholder="HANDLE"
+                   autocomplete="off" spellcheck="false">
+            <button id="dm-open-btn" class="inline-btn">DM</button>
+          </div>
+          <div id="dm-error" class="err"></div>
+        </div>
+
+      </nav>
+
+      <!-- main -->
+      <main id="main" class="main">
+
+        <!-- welcome -->
+        <div id="v-welcome" class="view">
+          <div class="welcome-inner">
+            <span class="blink-block">&#9608;</span>
+            <p class="welcome-head">CREATE OR JOIN A CHANNEL TO BEGIN.</p>
+            <p class="welcome-sub">CHANNELS CLOSE AFTER 72H OR WHEN ALL MEMBERS LEAVE.<br>
+               DIRECT MESSAGES VANISH WHEN EITHER USER GOES OFFLINE.</p>
+          </div>
+        </div>
+
+        <!-- channel -->
+        <div id="v-channel" class="view hidden">
+          <div class="view-header">
+            <div class="view-header-left">
+              <span class="view-label">CHANNEL</span>
+              <span id="v-ch-id" class="view-id" title="click to copy"></span>
+            </div>
+            <div class="view-meta">
+              <span id="v-ch-members"></span>
+              <span id="v-ch-expires"></span>
+            </div>
+            <button id="invite-btn" class="action-btn">INVITE</button>
+            <button id="leave-btn" class="action-btn">LEAVE</button>
+          </div>
+          <div id="ch-msgs" class="msgs"></div>
+          <div id="ch-typing" class="typing-bar">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+          <div class="composer">
+            <input id="ch-input" type="text" placeholder="TYPE A MESSAGE_" maxlength="1000" autocomplete="off">
+            <button id="ch-send">SEND_</button>
+          </div>
+        </div>
+
+        <!-- dm -->
+        <div id="v-dm" class="view hidden">
+          <div class="view-header">
+            <div class="view-header-left">
+              <span class="view-label">DM</span>
+              <div id="v-dm-swatch" class="swatch"></div>
+              <span id="v-dm-handle" class="view-id"></span>
+            </div>
+            <button id="close-dm-btn" class="action-btn">CLOSE</button>
+          </div>
+          <div id="dm-msgs" class="msgs"></div>
+          <div id="dm-typing" class="typing-bar">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+          <div class="composer">
+            <input id="dm-input" type="text" placeholder="TYPE A MESSAGE_" maxlength="1000" autocomplete="off">
+            <button id="dm-send">SEND_</button>
+          </div>
+        </div>
+
+        <!-- browse / home -->
+        <div id="v-browse" class="view hidden">
+          <div class="view-header">
+            <div class="view-header-left">
+              <span class="view-label">ACTIVE CHANNELS</span>
+              <span class="view-sub">top 50 by population</span>
+            </div>
+            <button id="refresh-btn" class="action-btn">REFRESH</button>
+          </div>
+          <div id="browse-list" class="browse-list"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
